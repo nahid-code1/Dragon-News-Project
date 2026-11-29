@@ -1,3 +1,5 @@
+import LeftSidebar from "@/Components/Homepage/LeftSidebar/LeftSidebar";
+import RightSidebar from "@/Components/Homepage/RightSidebar/RightSidebar";
 import Image from "next/image";
 
 const getCategories = async () => {
@@ -11,21 +13,13 @@ export default async function Home() {
   const categories = data.news_category;
   return (
     <div className=" md:grid grid-cols-4 container mx-auto my-2">
-      <section className="col-span-1 border">
-        <h3 className="text-4 md:text-xl font-semibold">All Categories</h3>
-        <ul className=" pl-12 text-gray-500">
-          {categories.map((category) => (
-            <li
-              key={category.category_id}
-              className="font-mediumn text-sm md:text-xl py-1 md:py-4"
-            >
-              {category.category_name}
-            </li>
-          ))}
-        </ul>
+      <section className="col-span-1 ">
+        <LeftSidebar categories={categories} activeId={"1"}></LeftSidebar>
       </section>
-      <section className="col-span-2 border">News section</section>
-      <section className="col-span-1 border">Social login</section>
+      <section className="col-span-2 ">News section</section>
+      <section className="col-span-1 ">
+        <RightSidebar></RightSidebar>
+      </section>
     </div>
   );
 }
