@@ -26,6 +26,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       suppressHydrationWarning
+      data-theme="light"
       lang="en"
       className={`${poppins.className} h-full antialiased`}
     >
