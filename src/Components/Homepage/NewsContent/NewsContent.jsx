@@ -55,7 +55,7 @@ const NewsContent = ({ news }) => {
   const publishedDate = author?.published_date?.split(" ")[0];
 
   return (
-    <article className="w-full  mb-8 overflow-hidden rounded-lg border border-yellow-200 bg-white shadow-sm">
+    <article className="w-full mb-8 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg">
       {/* Header */}
       <div className="flex items-center justify-between bg-gray-100 px-4 py-3">
         <div className="flex items-center gap-3">
@@ -96,14 +96,8 @@ const NewsContent = ({ news }) => {
           {title}
         </h2>
 
-        <div className="relative aspect-4/3 w-full overflow-hidden rounded-lg">
-          <Image
-            src={image_url}
-            alt={title}
-            fill
-            sizes="(max-width: 768px) 100vw, 448px"
-            className="object-cover"
-          />
+        <div className="relative aspect-video  w-full overflow-hidden rounded-lg">
+          <Image src={image_url} alt={title} fill className="" />
         </div>
 
         <div>

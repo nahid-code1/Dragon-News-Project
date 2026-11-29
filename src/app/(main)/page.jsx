@@ -21,13 +21,13 @@ export default async function Home() {
 
   const newsData = await getNewsByCategory("02");
   const categoryNews = newsData.data;
-  console.log(categoryNews);
+  // console.log(categoryNews);
   return (
-    <div className=" md:grid grid-cols-4 container mx-auto my-2">
+    <div className=" md:grid grid-cols-4 container mx-4 md:mx-auto my-2">
       <section className="col-span-1 ">
         <LeftSidebar categories={categories} activeId={"1"}></LeftSidebar>
       </section>
-      <section className="col-span-2 flex-col mr-6">
+      <section className="col-span-2 flex-col mr-0 md:mr-6">
         {categoryNews.map((news) => (
           <NewsContent key={news._id} news={news}></NewsContent>
         ))}
