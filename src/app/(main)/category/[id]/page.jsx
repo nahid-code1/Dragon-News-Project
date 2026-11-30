@@ -1,20 +1,9 @@
 import LeftSidebar from "@/Components/Homepage/LeftSidebar/LeftSidebar";
 import NewsContent from "@/Components/Homepage/NewsContent/NewsContent";
 import RightSidebar from "@/Components/Homepage/RightSidebar/RightSidebar";
+import { getCategories, getNewsByCategory } from "@/lib/data";
 import React from "react";
 
-const getCategories = async () => {
-  const res = await fetch(
-    "https://openapi.programming-hero.com/api/news/categories",
-  );
-  return res.json();
-};
-const getNewsByCategory = async (category_id) => {
-  const res = await fetch(
-    `https://openapi.programming-hero.com/api/news/category/${category_id}`,
-  );
-  return res.json();
-};
 const categoryNews = async ({ params }) => {
   const { id } = await params;
   const { data } = await getCategories();
