@@ -14,7 +14,7 @@ const categoryNews = async ({ params }) => {
   return (
     <div className=" md:grid grid-cols-4 container mx-0 md:mx-auto my-2">
       <section className="col-span-1 ">
-        <LeftSidebar categories={categories} activeId={"1"}></LeftSidebar>
+        <LeftSidebar categories={categories} activeId={id}></LeftSidebar>
       </section>
       <section className="col-span-2 flex-col md:mr-6">
         {categoryNews.length > 0 ? (
