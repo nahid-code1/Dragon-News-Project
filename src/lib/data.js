@@ -10,3 +10,11 @@ export const getNewsByCategory = async (category_id) => {
   );
   return res.json();
 };
+
+export const getNewsDetailsById = async (id) => {
+  console.log(id);
+  const res = await fetch(
+    `https://openapi.programming-hero.com/api/news/${id}`,
+  );
+  return res.json();
+};
