@@ -5,6 +5,18 @@ import { notFound } from "next/navigation";
 import { getNewsDetailsById } from "@/lib/data";
 import RightSidebar from "@/Components/Homepage/RightSidebar/RightSidebar";
 
+export const generateMetadata = async ({ params }) => {
+  const { id } = await params;
+
+  const { data } = await getNewsDetailsById(id);
+  const news = data?.[0];
+
+  return {
+    title: news.title,
+    description: news.description,
+  };
+};
+
 const ArrowLeftIcon = () => (
   <svg
     viewBox="0 0 24 24"
@@ -23,7 +35,7 @@ const ArrowLeftIcon = () => (
 const NewsPage = async ({ params }) => {
   const { id } = await params;
   const { data } = await getNewsDetailsById(id);
-
+  console.log(data);
   const news = data?.[0];
   if (!news) notFound();
 
