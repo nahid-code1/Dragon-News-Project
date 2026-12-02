@@ -13,7 +13,7 @@ export const generateMetadata = async ({ params }) => {
 
   return {
     title: news.title,
-    description: news.description,
+    description: news.details,
   };
 };
 

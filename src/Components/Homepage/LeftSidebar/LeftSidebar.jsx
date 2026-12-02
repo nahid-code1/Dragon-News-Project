@@ -2,7 +2,7 @@ import Link from "next/link";
 import React from "react";
 
 const LeftSidebar = ({ categories, activeId }) => {
-  console.log(activeId);
+  // console.log(activeId);
   return (
     <div>
       <h3 className="text-4 md:text-xl font-semibold">All Categories</h3>
