@@ -4,14 +4,21 @@ import React from "react";
 import { useForm } from "react-hook-form";
 
 const LoginPage = () => {
-  const { handleSubmit, register } = useForm();
+  const {
+    handleSubmit,
+    register,
+    formState: { errors },
+  } = useForm();
   const handleLoginForm = (data) => {
     console.log(data);
     // console.log(email, password);
   };
+  console.log(errors);
+  // console.log(errors.password.message);
   return (
     <div className="conatiner bg-slate-300 mx-auto min-h-[80vh] flex justify-center items-center">
       <form
+        noValidate
         onSubmit={handleSubmit(handleLoginForm)}
         className="fieldset bg-base-200 border-base-300 rounded-box  border p-10 md:min-w-[25vw]"
       >
@@ -23,7 +30,7 @@ const LoginPage = () => {
           type="email"
           className="input w-full"
           placeholder="Email"
-          {...register("email", { required: "Email is required" })}
+          {...register("email", { required: "Email cannot be empty" })}
         />
 
         <label className="label">Password</label>
@@ -41,6 +48,7 @@ const LoginPage = () => {
             Register Here
           </Link>
         </p>
+        {errors.password && <p>{errors.password.message}</p>}
       </form>
     </div>
   );
