@@ -48,7 +48,9 @@ const LoginPage = () => {
             Register Here
           </Link>
         </p>
-        {errors.password && <p>{errors.password.message}</p>}
+        {errors.password && (
+          <p className=" text-red-500">{errors.password.message}</p>
+        )}
       </form>
     </div>
   );
