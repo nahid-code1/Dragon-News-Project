@@ -31,6 +31,20 @@ const RegisterPage = () => {
           placeholder="Email"
           {...register("email", { required: "Email cannot be empty" })}
         />
+        <label className="label">Name</label>
+        <input
+          type="email"
+          className="input w-full"
+          placeholder="Name"
+          {...register("name", { required: "Name cannot be empty" })}
+        />
+        <label className="label">Photo URL</label>
+        <input
+          type="email"
+          className="input w-full"
+          placeholder="Photo URL"
+          {...register("photo", { required: "A valid photo URL is required" })}
+        />
 
         <label className="label">Password</label>
         <input
@@ -49,6 +63,13 @@ const RegisterPage = () => {
         </p>
         {errors.password && (
           <p className=" text-red-500">{errors.password.message}</p>
+        )}
+        {errors.email && (
+          <p className=" text-red-500">{errors.email.message}</p>
+        )}
+        {errors.name && <p className=" text-red-500">{errors.name.message}</p>}
+        {errors.photo && (
+          <p className=" text-red-500">{errors.photo.message}</p>
         )}
       </form>
     </div>
