@@ -1,8 +1,11 @@
+"use client";
 import Link from "next/link";
 import React from "react";
 import avatar from "@/assets/user.png";
-import Image from "next/image";
+
 import NavLink from "./NavLink";
+import { authClient } from "@/lib/auth-client";
+import Image from "next/image";
 
 const links = (
   <>
@@ -19,6 +22,11 @@ const links = (
 );
 
 const Navbar = () => {
+  const { data: session, isPending } = authClient.useSession();
+  // console.log(session, "session");
+  const user = session?.user;
+  console.log(user);
+  // console.log(user?.image);
   return (
     <div className="navbar flex justify-center items-center  container mx-auto mt-2 md:mt-4">
       <div className="navbar-start ">
@@ -58,16 +66,36 @@ const Navbar = () => {
           {links}
         </ul>
       </div>
-      <div className="navbar-end  flex  items-center gap-2">
-        <Image
-          className="hidden md:flex"
-          src={avatar}
-          alt="user avatar"
-        ></Image>
-        <Link href={"/login"} className="btn btn-neutral">
-          Login
-        </Link>
-      </div>
+      {isPending ? (
+        <span className="loading loading-dots loading-md"></span>
+      ) : user ? (
+        <div className="navbar-end  flex  items-center gap-2">
+          <h3>Hi, {user?.name}</h3>
+          <Image
+            className="hidden md:block size-10 rounded-full object-cover"
+            src={user?.image || avatar}
+            alt="user avatar"
+            width={40}
+            height={40}
+          ></Image>
+          <Link href={"/login"} className="btn btn-neutral">
+            LogOut
+          </Link>
+        </div>
+      ) : (
+        <div className="flex navbar-end">
+          <Image
+            className="hidden md:block size-10 rounded-full object-cover"
+            src={user?.image || avatar}
+            alt="user avatar"
+            width={40}
+            height={40}
+          ></Image>
+          <Link href={"/login"} className="btn btn-neutral">
+            Login
+          </Link>
+        </div>
+      )}
     </div>
   );
 };

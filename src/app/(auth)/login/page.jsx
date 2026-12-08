@@ -1,4 +1,5 @@
 "use client";
+import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
 import React from "react";
 import { useForm } from "react-hook-form";
@@ -9,12 +10,19 @@ const LoginPage = () => {
     register,
     formState: { errors },
   } = useForm();
-  const handleLoginForm = (data) => {
+  const handleLoginForm = async (data) => {
     console.log(data);
-    // console.log(email, password);
+    const { email, password } = data;
+
+    const { data: res, error } = await authClient.signIn.email({
+      email: email,
+      password: password,
+      rememberMe: true,
+      callbackURL: "/",
+    });
+    console.log(res, error);
   };
-  console.log(errors);
-  // console.log(errors.password.message);
+
   return (
     <div className="conatiner bg-slate-300 mx-auto min-h-[80vh] flex justify-center items-center">
       <form
