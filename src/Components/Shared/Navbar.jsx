@@ -22,6 +22,9 @@ const links = (
 );
 
 const Navbar = () => {
+  const handleLogout = async () => {
+    await authClient.signOut();
+  };
   const { data: session, isPending } = authClient.useSession();
   // console.log(session, "session");
   const user = session?.user;
@@ -78,12 +81,12 @@ const Navbar = () => {
             width={40}
             height={40}
           ></Image>
-          <Link href={"/login"} className="btn btn-neutral">
+          <button onClick={handleLogout} className="btn btn-neutral">
             LogOut
-          </Link>
+          </button>
         </div>
       ) : (
-        <div className="flex navbar-end">
+        <div className="flex navbar-end gap-2">
           <Image
             className="hidden md:block size-10 rounded-full object-cover"
             src={user?.image || avatar}
