@@ -1,4 +1,5 @@
 "use client";
+import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
 import React from "react";
 import { useForm } from "react-hook-form";
@@ -10,9 +11,26 @@ const RegisterPage = () => {
     formState: { errors },
   } = useForm();
 
-  const handleRegisterForm = (data) => {
-    console.log(data);
+  const handleRegisterForm = async (data) => {
+    // console.log(data);
+
+    const { name, email, photo, password } = data;
+
     // console.log(email, password);
+    const { data: res, error } = await authClient.signUp.email({
+      name: name,
+      email: email,
+      password: password,
+      image: photo,
+      callbackURL: "/",
+    });
+    // console.log(res, error);
+    if (error) {
+      alert("User already exists. Use another email");
+    }
+    if (res) {
+      alert("Registration Successful");
+    }
   };
   return (
     <div className="conatiner bg-slate-300 mx-auto min-h-[80vh] flex justify-center items-center">
