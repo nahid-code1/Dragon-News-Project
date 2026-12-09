@@ -1,20 +1,9 @@
 import LeftSidebar from "@/Components/Homepage/LeftSidebar/LeftSidebar";
 import NewsContent from "@/Components/Homepage/NewsContent/NewsContent";
 import RightSidebar from "@/Components/Homepage/RightSidebar/RightSidebar";
+import { getCategories, getNewsByCategory } from "@/lib/data";
 import Image from "next/image";
 
-const getCategories = async () => {
-  const res = await fetch(
-    "https://openapi.programming-hero.com/api/news/categories",
-  );
-  return res.json();
-};
-const getNewsByCategory = async (category_id) => {
-  const res = await fetch(
-    `https://openapi.programming-hero.com/api/news/category/${category_id}`,
-  );
-  return res.json();
-};
 export default async function Home() {
   const { data } = await getCategories();
   const categories = data.news_category;
