@@ -67,18 +67,21 @@ const RegisterPage = () => {
         />
 
         <div className="relative">
-          <label className="label">Password</label>
+          <label className="label mb-2">Password</label>
           <input
             type={showPassword ? "text" : "password"}
             className="input w-full"
             placeholder="Password"
             {...register("password", { required: "Password cannot be empty" })}
           />
-          <span className="" onClick={() => setShowPassword(!showPassword)}>
+          <span
+            className="cursor-pointer"
+            onClick={() => setShowPassword(!showPassword)}
+          >
             {showPassword ? (
-              <IoMdEyeOff className="absolute top-8 right-4" />
+              <IoMdEyeOff size={16} className="absolute top-9 right-4" />
             ) : (
-              <IoMdEye className="absolute top-8 right-4" />
+              <IoMdEye size={16} className="absolute top-9 right-4" />
             )}
           </span>
         </div>

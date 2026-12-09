@@ -1,4 +1,5 @@
 "use client";
+import Social_SignIn from "@/Components/Shared/Social_SignIn";
 import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
 import React, { useState } from "react";
@@ -44,18 +45,21 @@ const LoginPage = () => {
           {...register("email", { required: "Email cannot be empty" })}
         />
         <div className="relative">
-          <label className="label">Password</label>
+          <label className="label mb-2">Password</label>
           <input
             type={showPassword ? "text" : "password"}
             className="input w-full"
             placeholder="Password"
             {...register("password", { required: "Password cannot be empty" })}
           />
-          <span onClick={() => setShowPassword(!showPassword)}>
+          <span
+            className="cursor-pointer"
+            onClick={() => setShowPassword(!showPassword)}
+          >
             {showPassword ? (
-              <IoMdEyeOff className="absolute top-8 right-4" />
+              <IoMdEyeOff size={16} className="absolute top-9 right-4" />
             ) : (
-              <IoMdEye className="absolute top-8 right-4" />
+              <IoMdEye size={16} className="absolute top-9 right-4" />
             )}
           </span>
         </div>
@@ -69,6 +73,8 @@ const LoginPage = () => {
         {errors.password && (
           <p className=" text-red-500">{errors.password.message}</p>
         )}
+        <h4 className="my-2 text-center font-semibold">OR</h4>
+        <Social_SignIn></Social_SignIn>
       </form>
     </div>
   );
