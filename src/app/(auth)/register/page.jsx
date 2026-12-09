@@ -1,10 +1,12 @@
 "use client";
 import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
+import { IoMdEye, IoMdEyeOff } from "react-icons/io";
 
 const RegisterPage = () => {
+  const [showPassword, setShowPassword] = useState(false);
   const {
     handleSubmit,
     register,
@@ -64,13 +66,22 @@ const RegisterPage = () => {
           {...register("photo", { required: "A valid photo URL is required" })}
         />
 
-        <label className="label">Password</label>
-        <input
-          type="password"
-          className="input w-full"
-          placeholder="Password"
-          {...register("password", { required: "Password cannot be empty" })}
-        />
+        <div className="relative">
+          <label className="label">Password</label>
+          <input
+            type={showPassword ? "text" : "password"}
+            className="input w-full"
+            placeholder="Password"
+            {...register("password", { required: "Password cannot be empty" })}
+          />
+          <span className="" onClick={() => setShowPassword(!showPassword)}>
+            {showPassword ? (
+              <IoMdEyeOff className="absolute top-8 right-4" />
+            ) : (
+              <IoMdEye className="absolute top-8 right-4" />
+            )}
+          </span>
+        </div>
 
         <button className="btn btn-neutral mt-4">Login</button>
         <p>

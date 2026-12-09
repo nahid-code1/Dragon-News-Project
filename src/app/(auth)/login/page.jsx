@@ -51,8 +51,12 @@ const LoginPage = () => {
             placeholder="Password"
             {...register("password", { required: "Password cannot be empty" })}
           />
-          <span className="absolute top-8 right-4" onClick={!setShowPassword}>
-            <IoMdEyeOff />
+          <span onClick={() => setShowPassword(!showPassword)}>
+            {showPassword ? (
+              <IoMdEyeOff className="absolute top-8 right-4" />
+            ) : (
+              <IoMdEye className="absolute top-8 right-4" />
+            )}
           </span>
         </div>
         <button className="btn btn-neutral mt-4">Login</button>
