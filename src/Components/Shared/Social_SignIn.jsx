@@ -8,6 +8,11 @@ const Social_SignIn = () => {
       provider: "google",
     });
   };
+  const handleGithubSignIn = async () => {
+    const data = await authClient.signIn.social({
+      provider: "github",
+    });
+  };
   return (
     <div>
       <div
@@ -43,7 +48,10 @@ const Social_SignIn = () => {
         </svg>
         Login with Google
       </div>
-      <div className="btn  mt-2 w-full bg-black text-white border-black">
+      <div
+        onClick={handleGithubSignIn}
+        className="btn  mt-2 w-full bg-black text-white border-black"
+      >
         <svg
           aria-label="GitHub logo"
           width="16"
