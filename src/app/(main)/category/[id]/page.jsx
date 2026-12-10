@@ -10,7 +10,7 @@ const categoryNews = async ({ params }) => {
   const categories = data.news_category;
   const newsData = await getNewsByCategory(id);
   const categoryNews = newsData.data;
-  console.log(id);
+  // console.log(id);
   return (
     <div className=" md:grid grid-cols-4 container mx-0 md:mx-auto my-2">
       <section className="col-span-1 ">

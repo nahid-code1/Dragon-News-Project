@@ -28,7 +28,7 @@ const Navbar = () => {
   const { data: session, isPending } = authClient.useSession();
   // console.log(session, "session");
   const user = session?.user;
-  console.log(user);
+  // console.log(user);
   // console.log(user?.image);
   return (
     <div className="navbar flex justify-center items-center  container mx-auto mt-2 md:mt-4">

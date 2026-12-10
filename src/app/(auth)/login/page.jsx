@@ -15,7 +15,7 @@ const LoginPage = () => {
     formState: { errors },
   } = useForm();
   const handleLoginForm = async (data) => {
-    console.log(data);
+    // console.log(data);
     const { email, password } = data;
 
     const { data: res, error } = await authClient.signIn.email({
