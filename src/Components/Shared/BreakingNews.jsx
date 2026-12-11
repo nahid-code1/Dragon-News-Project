@@ -83,12 +83,11 @@ export const breakingNews = [
 ];
 const BreakingNews = () => {
   return (
-    <div className="flex bg-gray-200 py-4 px-4 container mx-auto gap-4">
-      <button className="btn btn-secondary">Latest</button>
-      <Marquee pauseOnHover={true} speed={80}>
+    <div className="container mx-auto flex gap-4 overflow-hidden bg-gray-200 px-4 py-4">
+      <button className="btn btn-secondary shrink-0">Latest</button>
+      <Marquee pauseOnHover={true} speed={80} className="min-w-0 flex-1">
         {breakingNews.map((news) => (
-          <span className="pl-8" key={news.id}>
-            {" "}
+          <span className="pl-8 whitespace-nowrap" key={news.id}>
             [{news.category}] : {news.title}
           </span>
         ))}
