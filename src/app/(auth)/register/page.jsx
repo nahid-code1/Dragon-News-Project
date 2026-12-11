@@ -1,4 +1,5 @@
 "use client";
+import Social_SignIn from "@/Components/Shared/Social_SignIn";
 import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
 import React, { useState } from "react";
@@ -86,7 +87,7 @@ const RegisterPage = () => {
           </span>
         </div>
 
-        <button className="btn btn-neutral mt-4">Login</button>
+        <button className="btn btn-neutral mt-4">Register</button>
         <p>
           Already have an account?{" "}
           <Link className="text-red-500" href={"/login"}>
@@ -103,6 +104,8 @@ const RegisterPage = () => {
         {errors.photo && (
           <p className=" text-red-500">{errors.photo.message}</p>
         )}
+        <h4 className="my-2 text-center font-semibold">OR</h4>
+        <Social_SignIn></Social_SignIn>
       </form>
     </div>
   );
