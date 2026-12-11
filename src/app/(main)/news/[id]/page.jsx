@@ -35,7 +35,7 @@ const ArrowLeftIcon = () => (
 const NewsPage = async ({ params }) => {
   const { id } = await params;
   const { data } = await getNewsDetailsById(id);
-  console.log(data);
+  // console.log(data);
   const news = data?.[0];
   if (!news) notFound();
 

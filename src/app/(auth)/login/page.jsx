@@ -4,10 +4,11 @@ import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-import { FaRegEye } from "react-icons/fa";
+
 import { IoMdEye, IoMdEyeOff } from "react-icons/io";
 
 const LoginPage = () => {
+  const [authError, setAuthError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const {
     handleSubmit,
@@ -16,6 +17,7 @@ const LoginPage = () => {
   } = useForm();
   const handleLoginForm = async (data) => {
     // console.log(data);
+    setAuthError("");
     const { email, password } = data;
 
     const { data: res, error } = await authClient.signIn.email({
@@ -24,6 +26,10 @@ const LoginPage = () => {
       rememberMe: true,
       callbackURL: "/",
     });
+    if (error) {
+      setAuthError(error.message); // "Invalid email or password"
+      return;
+    }
     console.log(res, error);
   };
 
@@ -62,8 +68,9 @@ const LoginPage = () => {
               <IoMdEye size={16} className="absolute top-9 right-4" />
             )}
           </span>
+          {authError && <p className="text-red-500 mt-2">{authError}</p>}
         </div>
-        <button className="btn btn-neutral mt-4">Login</button>
+        <button className="btn btn-neutral mt-2">Login</button>
         <p>
           Don&#39;t have an account?{" "}
           <Link className="text-red-500" href={"/register"}>
