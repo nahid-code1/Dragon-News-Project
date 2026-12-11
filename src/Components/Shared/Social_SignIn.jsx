@@ -17,7 +17,7 @@ const Social_SignIn = () => {
     <div>
       <div
         onClick={handleGoogleSignIn}
-        className="btn hidden md:flex w-full bg-white text-black border-[#e5e5e5]"
+        className="btn w-full bg-white text-black border-[#e5e5e5]"
       >
         <svg
           aria-label="Google logo"
@@ -50,7 +50,7 @@ const Social_SignIn = () => {
       </div>
       <div
         onClick={handleGithubSignIn}
-        className="btn hidden md:flex mt-2 w-full bg-black text-white border-black"
+        className="btn mt-2 w-full bg-black text-white border-black"
       >
         <svg
           aria-label="GitHub logo"
