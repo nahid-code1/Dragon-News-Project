@@ -4,7 +4,9 @@ import React from "react";
 const RightSidebar = () => {
   return (
     <div>
-      <h3 className="text-4  md:text-xl font-semibold mb-5">Login With</h3>
+      <h3 className="text-4 hidden md:flex md:text-xl font-semibold mb-5">
+        Login With
+      </h3>
       <div className=" ">
         {/* Google */}
         <Social_SignIn></Social_SignIn>
