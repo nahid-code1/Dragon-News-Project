@@ -91,7 +91,7 @@ const NewsContent = ({ news }) => {
       </div>
 
       {/* Body */}
-      <div className="space-y-4 p-4">
+      <div className="md:space-y-4 space-y-0 p-4">
         <h2 className="text-xl font-semibold leading-9 text-gray-800">
           {title}
         </h2>
