@@ -12,7 +12,7 @@ export default async function Home() {
   const categoryNews = newsData.data;
   // console.log(categoryNews);
   return (
-    <div className=" md:grid grid-cols-4 container mx-4 md:mx-auto my-2">
+    <div className=" md:grid grid-cols-4 container mx-0 md:mx-auto my-2">
       <section className="col-span-1 ">
         <LeftSidebar categories={categories} activeId={"1"}></LeftSidebar>
       </section>

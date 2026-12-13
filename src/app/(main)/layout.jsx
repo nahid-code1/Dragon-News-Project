@@ -5,7 +5,7 @@ import React from "react";
 
 const MainLayout = ({ children }) => {
   return (
-    <div>
+    <div className="px-4 md:px-0">
       <Header></Header>
       <BreakingNews></BreakingNews>
       <Navbar></Navbar>
